@@ -40,20 +40,36 @@ if(f){
     if(bad.length)$('#'+bad[0]).focus()});
   Object.keys(say).forEach(k=>$('#'+k).addEventListener('input',()=>{if($('#'+k).getAttribute('aria-invalid')==='true')check(k)}));
 }
-// Month calendar, from the regular weekly pattern. Add a line to `changes` to override a date.
+// Regular weekly pattern, shared by the calendar and the clock tower.
+// Add a line to `changes` to override one date, such as '2027-03-26':'Good Friday, 10 am'.
+const changes={}, everyYear={'12-25':'Ring to check','01-01':'Ring to check'};
+const pad=n=>String(n).padStart(2,'0');
+const overridden=d=>{const md=`${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`;return changes[`${d.getUTCFullYear()}-${md}`]||everyYear[md]};
+const meeting=d=>{const w=d.getUTCDay();
+  if(w===0)return{c:'sun',i:'book',s:'Service',t:'10 am',name:'Sunday Service',from:600,to:750,time:'10 am to 12:30 pm',where:'Larwood School, SG1\u00a05BZ. Sunday School is at 9:15 am.',map:true};
+  if(w===5)return{c:'fri',i:'house',s:'Prayer',t:'7:30 pm',name:'Evening Meeting and Fasting Prayer',from:1170,to:1230,time:'7:30 to 8:30 pm',where:'House cottage meeting. Ring us for the address.'};
+  if(w===6&&d.getUTCDate()<=7)return{c:'sat',i:'flame',s:'Youth',t:'2 pm',name:'ECHO Youth Meeting',from:840,to:1020,time:'2 to 5 pm',where:'Ring us to ask where we are meeting.'}};
+const ukNow=()=>Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,+x.value]));
+const nextMeeting=u=>{const mins=u.hour*60+u.minute;
+  for(let k=0;k<30;k++){const d=new Date(Date.UTC(u.year,u.month-1,u.day+k)),m=meeting(d);if(m&&!overridden(d)&&(k||mins<m.to))return{...m,d,on:!k&&mins>=m.from}}};
+const nx=$('#next');
+if(nx){const m=nextMeeting(ukNow());
+  nx.querySelector('.lab').textContent=m.on?'On now':'Next meeting';nx.querySelector('h2').textContent=m.name;
+  nx.querySelector('.day').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'}).format(m.d)+', '+m.time.replace(/ (am|pm)/g,'\u00a0$1');
+  nx.querySelector('.where').textContent=m.where;
+  if(!m.map){const a=nx.querySelector('.btn');a.href='tel:+447718822229';a.textContent='Ring +44 7718 822229'}
+  $('#hh').setAttribute('transform',`rotate(${m.from%720/2} 220 166)`);$('#mh').setAttribute('transform',`rotate(${m.from%60*6} 220 166)`)}
 const cal=$('#cal');
 if(cal){
-  const changes={/* '2026-12-25':'No meeting' */};
-  const uk=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).map(x=>[x.type,+x.value]));
+  const uk=ukNow();
   let y=uk.year, mo=uk.month-1;
   const draw=()=>{
     const start=new Date(Date.UTC(y,mo,1)), days=new Date(Date.UTC(y,mo+1,0)).getUTCDate(), lead=(start.getUTCDay()+6)%7;
     $('#month').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',month:'long',year:'numeric'}).format(start);
     let h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="dow">${d}</div>`).join('')+'<div class="none"></div>'.repeat(lead);
     for(let d=1;d<=days;d++){
-      const w=(lead+d-1)%7, id=`${y}-${String(mo+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`, today=y===uk.year&&mo===uk.month-1&&d===uk.day;
-      const [c,t]=changes[id]?['chg',changes[id]]:w===6?['sun','Service 10 am']:w===4?['fri','Prayer 7:30 pm']:w===5&&d<=7?['sat','Youth 2 pm']:['',''];
-      h+=`<div class="${c}${today?' today':''}"${today?' aria-current="date"':''}><b>${d}</b>${t?`<span>${t}</span>`:''}${today?'<i>Today</i>':''}</div>`}
+      const day=new Date(Date.UTC(y,mo,d)),o=overridden(day),m=o?null:meeting(day),today=y===uk.year&&mo===uk.month-1&&d===uk.day;
+      h+=`<div class="${o?'chg':m?m.c:''}${today?' today':''}"${today?' aria-current="date"':''}><b>${d}</b>${o?`<span>${o}</span>`:m?`<svg class="ico" aria-hidden="true"><use href="#i-${m.i}"/></svg><span>${m.s} ${m.t.replace(' ','\u00a0')}</span>`:''}${today?'<i>Today</i>':''}</div>`}
     cal.innerHTML=h+'<div class="none"></div>'.repeat((7-(lead+days)%7)%7)};
   document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mo+=+b.dataset.m;if(mo<0){mo=11;y--}if(mo>11){mo=0;y++}draw()});
   draw();
