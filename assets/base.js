@@ -40,7 +40,7 @@ if(f){
     if(bad.length)$('#'+bad[0]).focus()});
   Object.keys(say).forEach(k=>$('#'+k).addEventListener('input',()=>{if($('#'+k).getAttribute('aria-invalid')==='true')check(k)}));
 }
-// Regular weekly pattern, shared by the calendar and the clock tower.
+// Regular weekly pattern, shared by the calendar and the next meeting bar.
 // Add a line to `changes` to override one date, such as '2027-03-26':'Good Friday, 10 am'.
 const changes={}, everyYear={'12-25':'Ring to check','01-01':'Ring to check'};
 const pad=n=>String(n).padStart(2,'0');
@@ -57,8 +57,7 @@ if(nx){const m=nextMeeting(ukNow());
   nx.querySelector('.lab').textContent=m.on?'On now':'Next meeting';nx.querySelector('h2').textContent=m.name;
   nx.querySelector('.day').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'}).format(m.d)+', '+m.time.replace(/ (am|pm)/g,'\u00a0$1');
   nx.querySelector('.where').textContent=m.where;
-  if(!m.map){const a=nx.querySelector('.btn');a.href='tel:+447718822229';a.textContent='Ring +44 7718 822229'}
-  $('#hh').setAttribute('transform',`rotate(${m.from%720/2} 220 166)`);$('#mh').setAttribute('transform',`rotate(${m.from%60*6} 220 166)`)}
+  if(!m.map){const a=nx.querySelector('.btn');a.href='tel:+447718822229';a.textContent='Ring +44 7718 822229'}}
 const cal=$('#cal');
 if(cal){
   const uk=ukNow();
