@@ -6,7 +6,7 @@ const photos=[
 ["preach1","Preaching at the anniversary, 2025","church",1.78],["out9515","Talking with a passer-by, March 2024","outreach",.563],["out9520","Holding the John 3:36 banner, March 2024","outreach",1.78],
 ["out9513","Holding the Romans 6:23 banner, March 2024","outreach",1.015],
 ["out9518","Beside the shops with the “eternal life” banner, March 2024","outreach",1.78],["preach2","Preaching at the anniversary, 2025","church",1.78],
-["early2","A Sunday service, 2021","church",1.33],["out9514","“Jesus gives peace”, March 2024","outreach",.563],["out9519","Placards in the town centre, March 2024","outreach",1.318],
+["out9514","“Jesus gives peace”, March 2024","outreach",.563],["out9519","Placards in the town centre, March 2024","outreach",1.318],
 ["out9521","Handing out leaflets in the rain, March 2024","outreach",.563],["out9516","Speaking with shoppers, March 2024","outreach",1.518]];
 const $=s=>document.querySelector(s), g=$('#photos');
 if(g){
