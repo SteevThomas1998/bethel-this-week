@@ -1,14 +1,13 @@
 {
 // file, caption, group, width/height
 const photos=[
-["family","Anniversary service, 2025","church",1.78],["service","A service in the hall","church",1.33],["preach3","Preaching at the anniversary, 2025","church",.563],
+["service","A service in the hall","church",1.33],["preach3","Preaching at the anniversary, 2025","church",.563],
 ["out9522","Praying in a circle by the fountain, March 2024","outreach",1.78],["ladies","Women and girls of the church","church",2.02],["out9517","Holding the Matthew 11:28 banner, March 2024","outreach",1.78],
 ["preach1","Preaching at the anniversary, 2025","church",1.78],["out9515","Talking with a passer-by, March 2024","outreach",.563],["out9520","Holding the John 3:36 banner, March 2024","outreach",1.78],
-["hall","Group photo in the hall, 2025","church",1.93],["out9512","“Jesus gives eternal life”, town centre, March 2024","outreach",.563],["out9513","Holding the Romans 6:23 banner, March 2024","outreach",1.015],
-["group2023","Group photo, December 2023","church",1.19],["out9518","Beside the shops with the “eternal life” banner, March 2024","outreach",1.78],["preach2","Preaching at the anniversary, 2025","church",1.78],
+["out9512","“Jesus gives eternal life”, town centre, March 2024","outreach",.563],["out9513","Holding the Romans 6:23 banner, March 2024","outreach",1.015],
+["out9518","Beside the shops with the “eternal life” banner, March 2024","outreach",1.78],["preach2","Preaching at the anniversary, 2025","church",1.78],
 ["early2","A Sunday service, 2021","church",1.33],["out9514","“Jesus gives peace”, March 2024","outreach",.563],["out9519","Placards in the town centre, March 2024","outreach",1.318],
-["early3","Group photo, 2021","church",1.565],["out9521","Handing out leaflets in the rain, March 2024","outreach",.563],["out9516","Speaking with shoppers, March 2024","outreach",1.518],
-["early1","Group photo, 2021","church",1.33],["early4","Group photo, 2021","church",1.73]];
+["out9521","Handing out leaflets in the rain, March 2024","outreach",.563],["out9516","Speaking with shoppers, March 2024","outreach",1.518]];
 const $=s=>document.querySelector(s), g=$('#photos');
 if(g){
   const first=+g.dataset.first||9; let group='all', all=false, list=[], at=0;
